@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Holiday & Leave</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+<div class="container mt-4">
+<div class="col-md-4">
+  <label class="form-label">Academic Year</label>
+  <input
+    type="text"
+    id="academicYear"
+    class="form-control"
+    disabled
+  />
+</div>
+  <!-- ================= CLASS HOLIDAY ================= -->
+  <div class="card shadow p-4 mb-5">
+    <h4 class="mb-3">🏫 Mark Class Holiday</h4>
+
+    <div class="mb-3">
+      <label class="form-label">Select Class *</label>
+      <select id="classHolidayClass" class="form-select" required>
+        <option value="">-- Select Class --</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Date *</label>
+      <input type="date" id="classHolidayDate" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Reason *</label>
+      <input
+        type="text"
+        id="classHolidayReason"
+        class="form-control"
+        placeholder="Eg: Festival / Weather"
+        required
+      />
+    </div>
+
+    <button class="btn btn-danger" onclick="markClassHoliday()">
+      Mark Class Holiday
+    </button>
+  </div>
+  <!-- ================= CLASS HOLIDAY LIST ================= -->
+<div class="card shadow p-4 mb-5">
+  <h5>📋 Class Holiday List</h5>
+
+  <table class="table table-bordered mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Date</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody id="classHolidayTable">
+      <tr>
+        <td colspan="2" class="text-center">Select class to view holidays</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <!-- ================= TEACHER LEAVE ================= -->
+  <div class="card shadow p-4">
+    <h4 class="mb-3">👩‍🏫 Mark Teacher Leave</h4>
+
+    <div class="mb-3">
+      <label class="form-label">Select Class *</label>
+      <select id="teacherLeaveClass" class="form-select" required>
+        <option value="">-- Select Class --</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Date *</label>
+      <input type="date" id="teacherLeaveDate" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Reason *</label>
+      <input
+        type="text"
+        id="teacherLeaveReason"
+        class="form-control"
+        placeholder="Eg: Sick Leave / Personal"
+        required
+      />
+    </div>
+
+    <button class="btn btn-warning" onclick="markTeacherLeave()">
+      Mark Teacher Leave
+    </button>
+  </div>
+  <!-- ================= TEACHER LEAVE LIST ================= -->
+<div class="card shadow p-4 mt-5">
+  <h5>📋 My Leave History</h5>
+
+  <table class="table table-bordered mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Date</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody id="teacherLeaveTable">
+      <tr>
+        <td colspan="2" class="text-center">No leave records</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</div>
+
+<script src="/Frontend/js/teacher/holidays.js"></script>
+<script src="../js/utils/academicYear.js"></script>
+</body>
+</html>

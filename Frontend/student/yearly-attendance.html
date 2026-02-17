@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yearly Attendance</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <script src="../js/auth.js"></script>
+  <script>
+    requireAuth("student");
+  </script>
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-success px-3">
+  <span class="navbar-brand">📆 Yearly Attendance</span>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- Year Selector -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <input
+        type="number"
+        id="yearInput"
+        class="form-control"
+        placeholder="Enter year (e.g. 2025)"
+      />
+    </div>
+    <div class="col-md-2">
+      <button onclick="loadYearlyAttendance()" class="btn btn-primary w-100">
+        View
+      </button>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div id="infoMsg" class="alert alert-info d-none text-center"></div>
+  <div id="lowAlert" class="alert alert-danger d-none text-center">
+    ⚠️ Attendance below 75%
+  </div>
+
+  <!-- Report Card -->
+  <div id="reportCard" class="card shadow d-none">
+    <div class="card-body">
+      <h5 class="card-title text-center">Yearly Attendance Summary</h5>
+
+      <ul class="list-group mt-3">
+        <li class="list-group-item">Total Classes: <span id="total"></span></li>
+        <li class="list-group-item text-success">Present: <span id="present"></span></li>
+        <li class="list-group-item text-danger">Absent: <span id="absent"></span></li>
+        <li class="list-group-item fw-bold">
+          Percentage: <span id="percentage"></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/student/yearly-attendance.js"></script>
+</body>
+</html>

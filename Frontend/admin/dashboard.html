@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/logout.js"></script>
+
+  <script>
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    if (!token || role !== "admin") {
+      alert("Unauthorized access");
+      window.location.replace("../index.html");
+    }
+  </script>
+
+  <style>
+    body {
+      min-height: 100vh;
+      background: #e9f2ff; /* light bluish */
+    }
+
+    .dashboard-card {
+      min-height: 190px;
+    }
+
+    .logo {
+      width: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-primary px-3 d-flex justify-content-between">
+  <div class="d-flex align-items-center gap-2">
+    <img src="../assets/pexels-evie-shaffer-1259279-5702289.jpg" class="logo" alt="Logo">
+    <span class="navbar-brand mb-0">Admin Dashboard</span>
+  </div>
+  <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+</nav>
+
+<!-- Main Content -->
+<div class="container mt-4">
+  <div class="row g-4">
+
+    <!-- Manage Classes & Subjects -->
+    <div class="col-md-6">
+      <div class="card text-center shadow dashboard-card">
+        <div class="card-body">
+          <h5 class="card-title">Manage Classes & Subjects</h5>
+          <p class="card-text">
+            Add / View / Update / Delete Classes and Subjects
+          </p>
+
+          <div class="d-grid gap-2">
+            <a href="./classes.html" class="btn btn-primary">
+              Manage Classes
+            </a>
+
+            <a href="./subjects.html" class="btn btn-dark">
+              Manage Subjects
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manage Users -->
+    <div class="col-md-6">
+      <div class="card text-center shadow dashboard-card">
+        <div class="card-body">
+          <h5 class="card-title">Manage Users
+            (Teachers & Students)</h5>
+          <p class="card-text">Add / View / Update / Delete Teachers and Students</p>
+          <button class="btn btn-warning text-dark" onclick="location.href='users.html'">
+            Open
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attendance Reports -->
+    <div class="col-md-6">
+      <div class="card text-center shadow dashboard-card">
+        <div class="card-body">
+          <h5 class="card-title">Attendance Reports</h5>
+          <p class="card-text">Daily / Monthly / Yearly</p>
+          <a href="./attendance.html" class="btn btn-info text-dark">Open</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Data -->
+    <div class="col-md-6">
+      <div class="card text-center shadow dashboard-card">
+        <div class="card-body">
+          <h5 class="card-title">Export Attendance</h5>
+          <p class="card-text">Download attendance as Excel or PDF</p>
+          <a href="./export.html" class="btn btn-success">Export</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
+
+<!--DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+
+  Bootstrap 
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/logout.js"></script>
+
+  <script>
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    if (!token || role !== "admin") {
+      alert("Unauthorized access");
+      window.location.replace("../index.html");
+    }
+  </script>
+</head>
+<body>
+
+Navbar 
+<nav class="navbar navbar-dark bg-dark px-3">
+  <span class="navbar-brand">Admin Dashboard</span>
+  <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+</nav>
+
+Main Content 
+<div class="container mt-4">
+  <div class="row g-4">
+Manage Classes & Subjects
+<div class="col-md-4">
+  <div class="card text-center shadow h-100">
+    <div class="card-body">
+      <h5 class="card-title">Manage Classes & Subjects</h5>
+      <p class="card-text">
+        Add / View / Update / Delete Classes and Subjects
+      </p>
+
+      <div class="d-grid gap-2">
+        <a href="./classes.html" class="btn btn-primary">
+          Manage Classes
+        </a>
+
+        <a href="./subjects.html" class="btn btn-outline-primary">
+          Manage Subjects
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+Manage Users
+    <div class="col-md-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5 class="card-title">Manage Users</h5>
+          <p class="card-text">Teachers & Students</p>
+          <button class="btn btn-primary" onclick="location.href='users.html'">
+            Open
+          </button>
+        </div>
+      </div>
+    </div>
+
+    Attendance Reports 
+    <div class="col-md-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5 class="card-title">Attendance Reports</h5>
+          <p class="card-text">Daily / Monthly / Yearly</p>
+          <a href="./attendance.html" class="btn btn-primary">Open</a>
+        </div>
+      </div>
+    </div>
+
+    Export Data 
+    <div class="col-md-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5 class="card-title">Export Attendance</h5>
+          <p class="card-text">Download attendance as Excel or PDF</p>
+          <a href="./export.html" class="btn btn-success">Export</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html-->

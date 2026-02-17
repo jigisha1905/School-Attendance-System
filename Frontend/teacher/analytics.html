@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Class Analytics</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/logout.js"></script>
+  <script>requireAuth("teacher");</script>
+</head>
+
+<body>
+  <nav class="navbar navbar-dark bg-primary px-3">
+    <span class="navbar-brand">Class Analytics</span>
+    <button onclick="logout()" class="btn btn-danger btn-sm">Logout</button>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="container mt-4">
+<div class="col-md-4">
+  <label class="form-label">Academic Year</label>
+  <input
+    type="text"
+    id="academicYear"
+    class="form-control"
+    disabled
+  />
+</div>
+    <!-- FILTER CARD -->
+    <div class="card shadow p-4 mb-4">
+      <h5>Analytics Filters</h5>
+
+      <div class="row g-3 mt-2">
+        <div class="col-md-3">
+          <label>Class</label>
+          <select id="classSelect" class="form-select"></select>
+        </div>
+
+        <div class="col-md-3">
+          <label>Subject</label>
+          <select id="subjectSelect" class="form-select"></select>
+        </div>
+
+        <div class="col-md-3">
+          <label>Start Date</label>
+          <input type="date" id="startDate" class="form-control" />
+        </div>
+
+        <div class="col-md-3">
+          <label>End Date</label>
+          <input type="date" id="endDate" class="form-control" />
+        </div>
+      </div>
+
+      <button onclick="loadAnalytics()" class="btn btn-primary mt-4">
+        Get Analytics
+      </button>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="card shadow p-4" id="resultCard" style="display:none;">
+      <h5>Attendance Summary</h5>
+
+      <table class="table table-bordered mt-3">
+        <tbody>
+          <tr>
+            <th>Total Records</th>
+            <td id="total"></td>
+          </tr>
+          <tr>
+            <th>Present</th>
+            <td id="present" class="text-success fw-bold"></td>
+          </tr>
+          <tr>
+            <th>Absent</th>
+            <td id="absent" class="text-danger fw-bold"></td>
+          </tr>
+          <tr>
+            <th>Attendance %</th>
+            <td id="percentage" class="fw-bold"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="../js/teacher/analytics.js"></script>
+  <script src="../js/utils/academicYear.js"></script>
+</body>
+</html>
